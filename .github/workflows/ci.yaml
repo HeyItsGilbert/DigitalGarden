@@ -3,15 +3,14 @@ name: Build and Test
 on:
   pull_request:
     branches:
-      - v5
+      - main
   push:
     branches:
-      - v5
+      - main
   workflow_dispatch:
 
 jobs:
   build-and-test:
-    if: ${{ github.repository == 'jackyzha0/quartz' }}
     strategy:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
@@ -62,5 +61,5 @@ jobs:
         if: ${{ github.event_name == 'pull_request' && matrix.os == 'ubuntu-latest' }}
         # Non-blocking: docs-only or internal changes don't need one.
         run: |
-          npx changeset status --since=origin/v5 >/dev/null 2>&1 \
+          npx changeset status --since=origin/main >/dev/null 2>&1 \
             || echo "::warning::No changeset in this PR. If it changes how Quartz behaves, run 'npx changeset' (see .changeset/README.md)."

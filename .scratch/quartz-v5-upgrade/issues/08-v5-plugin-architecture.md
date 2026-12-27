@@ -18,7 +18,7 @@ guide and the v5 `docs/advanced/making plugins.md` + `docs/cli/plugin.md` (read 
    are gone in v5, replaced by a single `quartz.config.yaml`. Layout position is now a
    per-plugin property in that YAML, not a separate layout file. The content-boundary
    decision named the two `.ts` files as "the fork's" — that's now moot; there's nothing to
-   diff them against. Ticket 04 needs to *translate* the fork's config *values* into YAML,
+   diff them against. Ticket 04 needs to _translate_ the fork's config _values_ into YAML,
    not port the files.
 
 2. **Most v4 built-in plugins moved to standalone `quartz-community` git repos**, installed
@@ -35,7 +35,7 @@ guide and the v5 `docs/advanced/making plugins.md` + `docs/cli/plugin.md` (read 
 
 3. **A few "Internal" pieces are unchanged and still live locally** — confirmed present in
    `upstream/v5`'s actual tree: `quartz/build.ts`, `quartz/plugins/emitters/{assets,
-   componentResources,helpers,static}.ts`, `quartz/components/{Body,Head,PageList,...}.tsx`
+componentResources,helpers,static}.ts`, `quartz/components/{Body,Head,PageList,...}.tsx`
    (layout primitives only). **The fork's `build.ts` (229 lines) and
    `componentResources.ts` (167 lines) diffs are still directly portable** the traditional
    way — these files exist in both.

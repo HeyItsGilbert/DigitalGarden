@@ -23,6 +23,7 @@ former core files to external `quartz-community` plugins — no local file to pa
 of the 81 modified files).
 
 **Keep-list** (ticket 04 ports these onto v5):
+
 - `quartz/components/Comments.tsx` (new file)
 - `quartz/styles/custom/grid_callouts.scss` (462 lines, new file)
 - `quartz/styles/custom/site_link_icon.scss` (new file)
@@ -35,6 +36,7 @@ of the 81 modified files).
   interface.
 
 **Drop-list** (upstream v5's version/absence wins, no porting):
+
 - New-file candidates not selected: `quartz/depgraph.ts` + `depgraph.test.ts` (dependency
   graph feature), `quartz/plugins/transformers/citations.ts`,
   `quartz/components/scripts/checkbox.inline.ts`, the full fork-added i18n locale set

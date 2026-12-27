@@ -9,7 +9,7 @@ beyond config, as **local v5 plugins** (`npx quartz plugin add ./plugins/<name>`
 plugin architecture doesn't support patching most former core files directly (see Notes).
 Reached via the official `quartz create` migration path (fresh v5 checkout + "Copy" content
 strategy), not a git merge or patch-apply — the fork-delta bucketing from ticket 01 is still
-useful as the *inventory* of what to consider re-authoring, just not as literal patches to
+useful as the _inventory_ of what to consider re-authoring, just not as literal patches to
 apply.
 
 ## Notes
@@ -18,12 +18,12 @@ apply.
   - **fork-delta** — the single squashed patch representing everything `main` has that
     `upstream` (at the merge-base `bf5a556cc15edd311cf5cb7faab2509569e6af0a`, 2024-01-28) didn't: `git diff bf5a556c..main`.
   - **content boundary** — `content/` is the fork's, applied wholesale via the `quartz
-    create` wizard's "Copy" content strategy. `quartz.config.ts`/`quartz.layout.ts` don't
-    exist in v5 (see the v5-architecture note below) — their *values* get translated into
+create` wizard's "Copy" content strategy. `quartz.config.ts`/`quartz.layout.ts` don't
+    exist in v5 (see the v5-architecture note below) — their _values_ get translated into
     `quartz.config.yaml` by hand, not diffed as files. Everything else under `quartz/`
     defaults to upstream's version unless a ticket explicitly carves out an exception.
-  - **upstream v5** — `upstream/v5` remote-tracking branch; note `upstream/v4` is a *stale
-    sibling*, not an ancestor of v5 (diverged at `ec00a40`), so v4 history is irrelevant here.
+  - **upstream v5** — `upstream/v5` remote-tracking branch; note `upstream/v4` is a _stale
+    sibling_, not an ancestor of v5 (diverged at `ec00a40`), so v4 history is irrelevant here.
 - **Merge-base correction:** ticket 01 initially computed the fork-delta against
   `ec00a40a` — that's `merge-base(upstream/v4, upstream/v5)` (where v4/v5 diverged from each
   other), not `merge-base(main, upstream/v5)`. Caught while resolving ticket 02, when it
@@ -36,7 +36,7 @@ apply.
   upstream v5 moved most of `quartz/components` + `quartz/plugins` into an installed package
   (`@quartz-community/content-index`), so this is a structural rewrite, not incremental drift.
   That merge was aborted; nothing from it is kept.
-- rerere is *not* expected to carry weight here — the restructure is one-time, not a repeated
+- rerere is _not_ expected to carry weight here — the restructure is one-time, not a repeated
   pattern across 421 commits. Squash-first was chosen specifically to avoid replaying it.
 - Skills to consult while resolving tickets: `/grilling`, `/domain-modeling` for decision
   tickets. `/research` (ticket 08) already fired once, resolved directly in-session rather
@@ -52,18 +52,18 @@ apply.
   confirmed these files no longer exist locally in `upstream/v5`'s tree. A handful of
   "internal" pieces are unchanged and still live locally: `quartz/build.ts`,
   `quartz/plugins/emitters/{assets,componentResources,helpers,static}.ts`, layout-primitive
-  components (`Body`, `Head`, `PageList`, etc.) — these *are* still directly diffable/
+  components (`Body`, `Head`, `PageList`, etc.) — these _are_ still directly diffable/
   portable the old way. Everything else that used to be a core file the fork customized
   (`ofm.ts`, `search.inline.ts`/`search.scss`, etc.) has no file to patch anymore; keeping
   that behavior means re-authoring it as a **local plugin** — `npx quartz plugin add
-  ./path/to/plugin` symlinks a local directory into `.quartz/plugins/`, no GitHub repo
+./path/to/plugin` symlinks a local directory into `.quartz/plugins/`, no GitHub repo
   required, conforming to the `QuartzTransformerPlugin`/etc. interfaces from
   `@quartz-community/types`. CI needs a new `npx quartz plugin install` step before
   `npx quartz build`. Full detail: ticket 08.
 
 ## Decisions so far
 
-- [Extract fork-delta](.scratch/quartz-v5-upgrade/issues/01-extract-fork-delta.md) — 586-path diff (against the *corrected* merge-base `bf5a556c`) bucketed into `content`/`config`/`quartz-tree`/`docs-framework`/`infra`/`docs-personal` under `.scratch/quartz-v5-upgrade/fork-delta/`; surfaced a new finding (`docs/` mixes upstream framework docs with fork-personal content) spun into ticket 07, which now also blocks ticket 04. Ticket itself records a merge-base correction made mid-flight — see its Answer.
+- [Extract fork-delta](.scratch/quartz-v5-upgrade/issues/01-extract-fork-delta.md) — 586-path diff (against the _corrected_ merge-base `bf5a556c`) bucketed into `content`/`config`/`quartz-tree`/`docs-framework`/`infra`/`docs-personal` under `.scratch/quartz-v5-upgrade/fork-delta/`; surfaced a new finding (`docs/` mixes upstream framework docs with fork-personal content) spun into ticket 07, which now also blocks ticket 04. Ticket itself records a merge-base correction made mid-flight — see its Answer.
 - [v5 plugin architecture](.scratch/quartz-v5-upgrade/issues/08-v5-plugin-architecture.md) — config is YAML, most v4 core files became external `quartz-community` plugins (no longer locally patchable), local plugins are still fully supported via `npx quartz plugin add ./path`, official migration path is the `quartz create` wizard not a merge/patch. Invalidated ticket 02/04's original file-patch framing — both rewritten.
 - [Triage quartz-tree customizations](.scratch/quartz-v5-upgrade/issues/02-triage-quartz-tree-customizations.md) — keep-list: `Comments.tsx`, `grid_callouts.scss`, `site_link_icon.scss`, `contentMeta.scss` (ported as plain files), plus the OFM customization re-authored as a local plugin. Everything else (depgraph, citations, checkbox script, fork's i18n set, search/build.ts/componentResources.ts/explorer/renderPage customizations, and the ~70-file long tail) drops in favor of upstream v5.
 - [Decide CI/deploy/docs handling](.scratch/quartz-v5-upgrade/issues/03-decide-ci-deploy-docs-handling.md) — everything outside the content boundary needs no reconciliation: `package.json`, `Dockerfile`, `tsconfig.json`, `index.d.ts`, `globals.d.ts`, `README.md`, framework-docs `docs/` subset, and `ci.yaml` all take upstream v5 wholesale (verified vanilla via `git log`; Dockerfile is unused — deploy is Netlify dashboard-integration, no `netlify.toml` in-repo); `.vscode/tasks.json`, `.devcontainer/devcontainer.json`, `.github/dependabot.yml` port unchanged (genuine fork customization, quartz-independent); deleted OSS scaffolding stays deleted.

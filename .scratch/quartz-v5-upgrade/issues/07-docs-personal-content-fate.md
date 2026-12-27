@@ -10,6 +10,7 @@ personal content that predates (or was just never moved into) `content/`: `docs/
 
 Decide their fate now that `main` is moving wholesale onto v5's `docs/` (ticket 03 territory
 for the framework-doc subset of `docs/`):
+
 - Move them into `content/` (they're garden content, same as `content/Atomics`) — likely the
   cleanest fit given the content-boundary decision already treats `content/` as the one
   preserved-content directory.
@@ -26,11 +27,12 @@ Grilled (single round — facts settled it, not a real tradeoff): **drop all 18 
 entirely**, don't move to `content/` and don't carve out a `docs/` exception.
 
 Verified every file already has a newer live counterpart already in `content/`:
+
 - `docs/atomics/*` (15 files) — all 15 basenames exist in `content/Atomics` (a few
   case/rename variants: `mqtt.md`→`MQTT.md`, `permav.md`→`PERMAV.md`,
   `ego_depletion.md`→`Ego Depletion.md`, `strategic_life_unit_area.md`→`Strategic Life
-  Unit's (SLU) and Areas (SLA).md`). `content/Atomics` last touched 2026-05-21 vs `docs/
-  atomics`'s 2025-08-20; diffed one shared file (`Installing MQTT.md` analog) and got real
+Unit's (SLU) and Areas (SLA).md`). `content/Atomics` last touched 2026-05-21 vs `docs/
+atomics`'s 2025-08-20; diffed one shared file (`Installing MQTT.md` analog) and got real
   content changes, not just a copy.
 - `docs/how-to/Installing MQTT.md` — present in `content/How To` (which also has 4 more
   files docs/ never got). Diff shows real edits since.

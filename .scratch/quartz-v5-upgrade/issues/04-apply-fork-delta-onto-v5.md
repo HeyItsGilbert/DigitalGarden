@@ -4,13 +4,13 @@ Blocked by: 01, 02, 03, 07
 
 ## Question
 
-Follow the *official* v5 migration path (ticket 08), not a patch-apply:
+Follow the _official_ v5 migration path (ticket 08), not a patch-apply:
 
 1. Back up `content/` outside the repo, then set up the v5 branch per the migration guide
    (`git fetch upstream v5`, fresh branch off `upstream/v5`, `npm i`).
 2. Run `npx quartz create` — pick the template closest to the fork's old setup, "Copy"
    content strategy pointing at the backed-up `content/`.
-3. Translate `quartz.config.ts`/`quartz.layout.ts`'s *values* (not the files — they don't
+3. Translate `quartz.config.ts`/`quartz.layout.ts`'s _values_ (not the files — they don't
    exist in v5) into the generated `quartz.config.yaml`, using the migration guide's plugin
    reference table to map old `Plugin.X()`/`Component.X()` calls to their
    `ExternalPlugin.X()`/`Plugin.X()` v5 equivalents.
@@ -19,7 +19,7 @@ Follow the *official* v5 migration path (ticket 08), not a patch-apply:
    `site_link_icon.scss`, `contentMeta.scss` into their v5 locations directly (these are
    still plain local files); re-author the OFM customization as a local plugin
    (`npx quartz plugin add ./plugins/<name>`) layered on `ExternalPlugin.
-   ObsidianFlavoredMarkdown()` — read the original 306-line `ofm.ts` diff first to know what
+ObsidianFlavoredMarkdown()` — read the original 306-line `ofm.ts` diff first to know what
    behavior to reproduce.
 6. Apply the ticket-03 decision for CI/Docker/docs/infra, including the new
    `npx quartz plugin install` CI step the migration guide calls out.
@@ -37,21 +37,21 @@ committed as a single WIP commit — **not merged/fast-forwarded onto `main`**, 
 
 1. Backed up `content/` (369 files) to `%TEMP%\DigitalGarden-content-backup`, branched, `npm i`.
 2. `npx quartz create -t obsidian -X copy -s <backup> -b garden.gilbertsanchez.com -l
-   shortest` — non-interactive via CLI flags (checked `--help` first, no need to drive the
+shortest` — non-interactive via CLI flags (checked `--help` first, no need to drive the
    wizard's prompts). `obsidian` template chosen: closest baseline to the fork's OFM/wikilink
    setup, and it happened to already ship `comments`, `note-properties`, and
    `obsidian-plugin-excalidraw` plugins matching fork usage.
 3. Config translation (`quartz.config.ts`/`quartz.layout.ts` values → `quartz.config.yaml`):
    pageTitle, `enableSPA: false`, `analytics: null` (fork ran no analytics), `defaultDateType:
-   created`, theme typography (Titillium Web/Bitter/JetBrains Mono) + full light/dark color
+created`, theme typography (Titillium Web/Bitter/JetBrains Mono) + full light/dark color
    palette, footer links (Blog/LittleLink), `explorer.folderClickBehavior: link`, enabled
    `tag-list` (was in fork's beforeBody, template had it off), enabled `recent-notes` (limit
    5, showTags false — **dropped** the fork's `filter: (f) =>
-   !f.slug?.startsWith("Readwise/")** since the community plugin's options schema has no
-   declarative folder-exclude, only `hideTagPages`/`hideFolderPages`; re-authoring a local
-   plugin for one cosmetic sidebar filter wasn't worth it — Readwise notes will now appear in
-   Recent Notes, flagging for ticket 05's visual check), enabled `comments` (provider
-   giscus, options translated directly from `Comments.tsx`'s data attributes — repo, repoId,
+!f.slug?.startsWith("Readwise/")** since the community plugin's options schema has no
+declarative folder-exclude, only `hideTagPages`/`hideFolderPages`; re-authoring a local
+plugin for one cosmetic sidebar filter wasn't worth it — Readwise notes will now appear in
+Recent Notes, flagging for ticket 05's visual check), enabled `comments`(provider
+giscus, options translated directly from`Comments.tsx`'s data attributes — repo, repoId,
    category, categoryId, mapping: pathname, strict: false).
 4. `npx quartz plugin install --from-config` — no-op, template pre-bundled everything
    referenced.
@@ -61,10 +61,10 @@ committed as a single WIP commit — **not merged/fast-forwarded onto `main`**, 
      plugin's `provider: giscus` options map 1:1 to the fork's script's `data-*` attributes.
      Simpler and more correct than porting a file.
    - **`grid_callouts.scss`, `site_link_icon.scss`** ported verbatim into new `quartz/styles/
-     custom/`. Build failed once: `grid_callouts.scss` referenced `$mobileBreakpoint`, which
+custom/`. Build failed once: `grid_callouts.scss` referenced `$mobileBreakpoint`, which
      v5's `variables.scss` renamed/restructured into a `$breakpoints` map + `$mobile`/
      `$tablet`/`$desktop` media-query strings. Fixed the one usage: `@media all and
-     (max-width: $mobileBreakpoint)` → `@media #{$mobile}`.
+(max-width: $mobileBreakpoint)` → `@media #{$mobile}`.
    - **`custom.scss`** (the file that `@use`s the two above) carried far more fork content
      than ticket 02's keep-list named — the Flexoki color variables, MOC image styling,
      sidebar recent-notes sizing, dark/light tag-link coloring, and Explorer FontAwesome

@@ -18,18 +18,19 @@ were added by upstream and then removed/renamed again entirely on upstream's own
 outside anything `main` did. `quartz/` tree diff is cleanly 28 additions + 81 modifications,
 zero deletions.
 
-| File | Pathspec | Files | Consumed by |
-|---|---|---|---|
-| `a-content.patch` | `content` | 350 | applied wholesale (content boundary) |
-| `b-config.patch` | `quartz.config.ts`, `quartz.layout.ts` | 2 | ticket 04, reconciled against v5's config shape |
-| `c-quartz-tree.patch` | `quartz` | 109 (28 added, 81 modified) | ticket 02 (triage keep/discard) |
-| `c-docs-framework.patch` | `docs/{advanced,features,plugins}`, `docs/{configuration,hosting,index,showcase}.md`, `docs/tags` | ~58 | ticket 03 |
-| `c-infra.patch` | `.github`, `.vscode`, `.devcontainer`, `README.md`, `CODE_OF_CONDUCT.md`, `Dockerfile`, `tsconfig.json`, `index.d.ts`, `globals.d.ts`, `package.json`, `package-lock.json`, `.node-version` | ~10 | ticket 03 |
-| `d-docs-personal.patch` | `docs/atomics`, `docs/how-to`, `docs/reviews`, `docs/Changelog.md`, `docs/graph.md` | 18 | ticket 07 |
+| File                     | Pathspec                                                                                                                                                                                    | Files                       | Consumed by                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------------------- |
+| `a-content.patch`        | `content`                                                                                                                                                                                   | 350                         | applied wholesale (content boundary)            |
+| `b-config.patch`         | `quartz.config.ts`, `quartz.layout.ts`                                                                                                                                                      | 2                           | ticket 04, reconciled against v5's config shape |
+| `c-quartz-tree.patch`    | `quartz`                                                                                                                                                                                    | 109 (28 added, 81 modified) | ticket 02 (triage keep/discard)                 |
+| `c-docs-framework.patch` | `docs/{advanced,features,plugins}`, `docs/{configuration,hosting,index,showcase}.md`, `docs/tags`                                                                                           | ~58                         | ticket 03                                       |
+| `c-infra.patch`          | `.github`, `.vscode`, `.devcontainer`, `README.md`, `CODE_OF_CONDUCT.md`, `Dockerfile`, `tsconfig.json`, `index.d.ts`, `globals.d.ts`, `package.json`, `package-lock.json`, `.node-version` | ~10                         | ticket 03                                       |
+| `d-docs-personal.patch`  | `docs/atomics`, `docs/how-to`, `docs/reviews`, `docs/Changelog.md`, `docs/graph.md`                                                                                                         | 18                          | ticket 07                                       |
 
 ## `quartz/`-tree breakdown for ticket 02 (109 files, correct base)
 
 **28 additions** — genuinely new to the fork, not present at `bf5a556c`:
+
 - Whole new features: `quartz/depgraph.ts` + `depgraph.test.ts` (228+118 lines — dependency
   graph), `quartz/plugins/transformers/citations.ts` (citation support),
   `quartz/components/Comments.tsx`, `quartz/components/scripts/checkbox.inline.ts` (Obsidian
@@ -45,6 +46,7 @@ zero deletions.
 
 **81 modifications**, ranked by size — top of the list looks like real customization, the
 long tail is ambiguous:
+
 - Large, likely-real customization: `quartz/components/scripts/search.inline.ts` (455
   lines), `quartz/plugins/transformers/ofm.ts` (306 — Obsidian-flavored-markdown behavior),
   `quartz/build.ts` (229), `quartz/components/styles/search.scss` (195),

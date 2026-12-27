@@ -5,8 +5,7 @@ Assignee: Gilbert (agent session)
 
 ## Question
 
-Run `npx quartz build` (and `npx quartz serve` for a visual pass) on the branch from ticket
-04. Iterate until: the build succeeds, `content/` renders and is browsable end to end, and
+Run `npx quartz build` (and `npx quartz serve` for a visual pass) on the branch from ticket 04. Iterate until: the build succeeds, `content/` renders and is browsable end to end, and
 the fork's visual customizations (theme colors, custom CSS from the ticket-02 keep-list) are
 visibly present. This is the acceptance bar from the charting session — no automated test
 suite, no feature-parity audit required.
@@ -27,7 +26,7 @@ decisions:
    warning during build. `npx quartz plugin install --from-config` falsely reported
    "All configured plugins are already installed" (CLI bug — didn't verify the package
    actually resolves); fixed with a direct `npm install
-   @quartz-community/obsidian-plugin-excalidraw@^0.1.0`. Rebuild: warning gone, 1514 files
+@quartz-community/obsidian-plugin-excalidraw@^0.1.0`. Rebuild: warning gone, 1514 files
    emitted (2 more than before — the plugin now runs). The `content/Excalidraw/MOC's.svg`
    asset itself was already serving fine either way (raw SVG passthrough, unaffected by the
    category-detection plugin).
@@ -46,6 +45,7 @@ decisions:
 
 Visual pass (via headless browser against `npx quartz build --serve`, since v5 renamed
 `quartz serve` → `quartz build --serve`):
+
 - Home page: theme colors (dark Flexoki-style palette), typography, Recent Notes, Graph
   View, Table of Contents, Backlinks, giscus comment widget ("Sign in with GitHub") all
   present and styled per the fork's `custom.scss`.

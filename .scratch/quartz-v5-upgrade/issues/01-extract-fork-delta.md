@@ -7,6 +7,7 @@ Produce the fork-delta: the squashed patch representing everything `main` has th
 `upstream` doesn't, since the merge-base (`ec00a40aefca73596ab76e3ebe3a8e1129b43688`).
 
 Concretely:
+
 - `git diff ec00a40..main` (or a `git diff --stat` first pass) scoped to the whole tree.
 - Split the result into three buckets: (a) `content/` changes, (b) `quartz.config.ts` /
   `quartz.layout.ts` changes, (c) everything else the delta touches under `quartz/`, `docs/`,
@@ -43,4 +44,3 @@ Fork-delta = `git diff bf5a556c..main`, 586 changed paths, fully bucketed into
   merge-base. Spun into ticket 07 (fate of `docs/` personal content), wired as a new blocker
   on ticket 04. This finding is unaffected by the merge-base correction — same file set
   either way.
-

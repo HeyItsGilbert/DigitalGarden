@@ -11,8 +11,8 @@
     display: none;
   }
 
-  &>.callout-title {
-    &+.callout-content {
+  & > .callout-title {
+    & + .callout-content {
       border-top: 0 !important;
     }
   }
@@ -29,8 +29,8 @@ div {
     padding-top: 0;
     padding-bottom: 0;
 
-    &+* {
-      &>div {
+    & + * {
+      & > div {
         &.callout[data-callout="table"] {
           margin-top: 0;
           margin-bottom: 0;
@@ -227,7 +227,6 @@ body {
   }
 
   &[data-callout~="title"] {
-
     &:not(:hover):not(.is-collapsed) .callout-title,
     .is-collapsed .callout-title {
       border: 1px solid var(--hr, var(--background-modifier-border));
@@ -425,7 +424,6 @@ body {
     }
 
     &:not(.is-collapsible) {
-
       .callout-title,
       .callout-title-inner,
       &:not(.is-collapsed) .callout-icon {

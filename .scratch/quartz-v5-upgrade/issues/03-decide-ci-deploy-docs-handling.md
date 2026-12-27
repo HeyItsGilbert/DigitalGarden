@@ -42,9 +42,9 @@ judgment calls except deploy mechanism):
   (dashboard-configured GitHub integration, no `netlify.toml` in-repo), so the Dockerfile is
   unused and joins this bucket rather than needing careful carry-forward.
 - **Port unchanged as plain files** (same treatment as ticket 02's keep-list): `.vscode/
-  tasks.json`, `.devcontainer/devcontainer.json`, `.github/dependabot.yml` — all three have
+tasks.json`, `.devcontainer/devcontainer.json`, `.github/dependabot.yml` — all three have
   genuine fork-authored history (`Devcontainer + add some colors and icons`, `feat: enable
-  dependabot`, `deps: reduce dependabot frequency`) and are independent of quartz's plugin
+dependabot`, `deps: reduce dependabot frequency`) and are independent of quartz's plugin
   architecture, so nothing about the v5 restructure affects them.
 - **`.github/workflows/ci.yaml`**: adopt upstream's v5 version as-is. It's currently inert on
   the fork (`if: github.repository == 'jackyzha0/quartz'` guard never matches), so this is a
